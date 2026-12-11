@@ -31,7 +31,7 @@ nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:v
 nav .brand img{width:34px;height:34px;border-radius:8px}
 nav .links{margin-left:auto;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
 nav .links::-webkit-scrollbar{display:none}
-nav .links a{color:var(--muted);text-decoration:none;font-size:17px;white-space:nowrap}
+nav .links a{color:var(--muted);text-decoration:none;font-size:17px;white-space:nowrap;padding:10px 0}
 nav .links a:hover{color:var(--amber2)}
 /* hero */
 .video{max-width:860px;margin:0 auto;aspect-ratio:16/9;background:#000;border:3px solid var(--line);border-radius:6px;overflow:hidden}
@@ -39,7 +39,7 @@ nav .links a:hover{color:var(--amber2)}
 .video.portrait{aspect-ratio:9/16;max-width:340px}
 .hero{position:relative;background:#120c08;border-bottom:3px solid var(--line)}
 .hero .art{display:block;width:100%;max-height:640px;object-fit:cover;object-position:center 55%}
-.hero .panel{max-width:760px;margin:-28px auto 0;position:relative;background:var(--wood);border:3px solid var(--line);box-shadow:0 0 0 3px #120c08,0 12px 30px rgba(0,0,0,.5);border-radius:6px;padding:26px 26px 22px;text-align:center}
+.hero .panel{max-width:760px;width:calc(100% - 32px);margin:-28px auto 0;position:relative;background:var(--wood);border:3px solid var(--line);box-shadow:0 0 0 3px #120c08,0 12px 30px rgba(0,0,0,.5);border-radius:6px;padding:26px 26px 22px;text-align:center}
 .hero h1{margin:0 0 4px;font-size:34px;line-height:1.1;color:var(--amber2)}
 .hero p.lead{margin:6px 0 18px;color:var(--ink);font-size:18px}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px}
@@ -72,6 +72,12 @@ section .sub{text-align:center;color:var(--muted);margin:0 auto 32px;max-width:6
 .card .txt{padding:14px 16px 18px}
 .card h3{font:22px Pixel,monospace;margin:0 0 4px;color:var(--amber2)}
 .card p{margin:0;color:var(--ink);font-size:16px}
+.shotbox{position:relative}
+.shotbox .arrow{position:absolute;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;border:3px solid #120c08;background:var(--amber);color:#2a1606;font:24px/1 Pixel,monospace;cursor:pointer;box-shadow:0 3px 0 #120c08;display:flex;align-items:center;justify-content:center;z-index:2}
+.shotbox .arrow:hover{background:var(--amber2)}
+.shotbox .arrow[disabled]{opacity:0;pointer-events:none}
+.shotbox .prev{left:-6px}.shotbox .next{right:-6px}
+@media (hover:none){.shotbox .arrow{display:none}}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;scrollbar-width:thin}
 .shots img{height:440px;width:auto;border:3px solid var(--line);border-radius:6px;scroll-snap-align:center;image-rendering:auto;flex:none}
 .news{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -84,11 +90,13 @@ section .sub{text-align:center;color:var(--muted);margin:0 auto 32px;max-width:6
 .socials a:hover{border-color:var(--amber);color:var(--amber2)}
 .socials svg{width:22px;height:22px;fill:currentColor}
 .faq{max-width:760px;margin:0 auto}
-.faq details{background:var(--wood);border:3px solid var(--line);border-radius:4px;margin:0 0 10px;padding:12px 16px}
-.faq summary{cursor:pointer;font-weight:600}
-.faq p{margin:8px 0 0;color:var(--ink)}
+.faq details{background:var(--wood);border:3px solid var(--line);border-radius:4px;margin:0 0 10px}
+.faq summary{cursor:pointer;font-weight:600;padding:13px 16px;min-height:48px}
+.faq summary:hover{color:var(--amber2)}
+.faq details[open] summary{color:var(--amber2)}
+.faq p{margin:0;padding:0 16px 14px;color:var(--ink)}
 footer{padding:32px 0 48px;color:var(--muted);font-size:15px;text-align:center}
-footer a{color:var(--muted)}
+footer a{color:var(--muted);display:inline-block;padding:6px 2px}
 footer .dot{margin:0 8px}
 @media (max-width:640px){
  body{font-size:16px}
@@ -100,7 +108,13 @@ footer .dot{margin:0 8px}
  section h2{font-size:26px}
  .shots img{height:380px}
  nav .brand span{display:none}
+ nav .wrap{padding:0 14px;gap:10px}
+ nav .links{gap:13px}
+ nav .links a{font-size:15px}
+ .hero .panel{width:auto}
+ footer p{line-height:1.5}
 }
+@media (max-width:380px){nav .links{gap:10px}nav .links a{font-size:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -160,12 +174,12 @@ footer .dot{margin:0 8px}
     <h2>What you do in the tavern</h2>
     <p class="sub">Short check-ins or long sessions. Your party is always busy.</p>
     <div class="features">
-      <div class="card"><div class="pic"><img src="assets/v2/b_wave_battle.webp" alt="A wave fight on Saltfang Coast with two hero skills going off" loading="lazy" style="object-position:center 30%"></div>
-        <div class="txt"><h3>Endless waves &amp; bosses</h3><p>12 areas, a boss every few waves, and fights that keep going while you're offline. Speed it up to 3x when you're watching.</p></div></div>
-      <div class="card"><div class="pic"><img src="assets/v2/d_heroes_tab.webp" alt="The heroes tab with arched hero cards and the party row" loading="lazy" style="object-position:center 30%"></div>
+      <div class="card"><div class="pic"><img src="assets/v2/b_wave_battle.webp" alt="A wave fight on Saltfang Coast with two hero skills going off" loading="lazy" style="object-position:center 40%"></div>
+        <div class="txt"><h3>Endless waves and bosses</h3><p>12 areas, a boss every few waves, and fights that keep going while you're offline. Speed it up to 3x when you're watching.</p></div></div>
+      <div class="card"><div class="pic"><img src="assets/v2/d_heroes_tab.webp" alt="The heroes tab with arched hero cards and the party row" loading="lazy" style="object-position:center 52%"></div>
         <div class="txt"><h3>46 heroes, zero humans</h3><p>A teapot healer, a book mage, a castle-gate tank. Five groups and eight classes, each hero with its own skill.</p></div></div>
       <div class="card"><div class="pic"><img src="assets/v2/f_smithy.webp" alt="Magda's smithy, upgrading an amulet" loading="lazy" style="object-position:center 25%"></div>
-        <div class="txt"><h3>Gear &amp; the forge</h3><p>Five gear slots per hero. Magda the blacksmith upgrades, ascends and melts down what you find.</p></div></div>
+        <div class="txt"><h3>Gear and the forge</h3><p>Five gear slots per hero. Magda the blacksmith upgrades, ascends and melts down what you find.</p></div></div>
       <div class="card"><div class="pic"><img src="assets/v2/g_cellar_doors.webp" alt="Barnaby's Cellar: choosing between an elite door and a merchant" loading="lazy" style="object-position:center 45%"></div>
         <div class="txt"><h3>A roguelite in the cellar</h3><p>Pick a door, fight, pick a boon. Three floors and a guardian, with a fresh run every three days.</p></div></div>
       <div class="card"><div class="pic"><img src="assets/v2/h_night_battle.webp" alt="A night battle at wave 122 against a night elite" loading="lazy" style="object-position:center 35%"></div>
@@ -179,7 +193,10 @@ footer .dot{margin:0 8px}
 <section id="screens">
   <div class="wrap">
     <h2>Screenshots</h2>
-    <p class="sub">From the current test build (0.4.6). Swipe or scroll →</p>
+    <p class="sub">From the current test build (0.4.6). Swipe or scroll&nbsp;→</p>
+    <div class="shotbox">
+    <button class="arrow prev" type="button" aria-label="Previous screenshots" disabled>‹</button>
+    <button class="arrow next" type="button" aria-label="Next screenshots">›</button>
     <div class="shots" tabindex="0" aria-label="Screenshots">
       <img src="assets/v2/a_tavern.webp" alt="The tavern" loading="lazy" width="540" height="960">
       <img src="assets/v2/b_wave_battle_3x_sky_citadel.webp" alt="A 3x wave fight in Sky Citadel" loading="lazy" width="540" height="960">
@@ -195,6 +212,7 @@ footer .dot{margin:0 8px}
       <img src="assets/v2/i_wishing_well.webp" alt="The Wishing Well" loading="lazy" width="540" height="960">
       <img src="assets/v2/j_daily_quests.webp" alt="Daily quests" loading="lazy" width="540" height="960">
       <img src="assets/v2/j_expeditions.webp" alt="Expeditions" loading="lazy" width="540" height="960">
+    </div>
     </div>
   </div>
 </section>
@@ -287,6 +305,13 @@ footer .dot{margin:0 8px}
       .finally(function(){btn.disabled=false;});
     });
   });
+  var sh=document.querySelector('.shots'),pv=document.querySelector('.shotbox .prev'),nx=document.querySelector('.shotbox .next');
+  if(sh&&pv&&nx){
+    var upd=function(){pv.disabled=sh.scrollLeft<8;nx.disabled=sh.scrollLeft+sh.clientWidth>=sh.scrollWidth-8;};
+    pv.addEventListener('click',function(){sh.scrollBy({left:-sh.clientWidth*0.8,behavior:'smooth'});});
+    nx.addEventListener('click',function(){sh.scrollBy({left:sh.clientWidth*0.8,behavior:'smooth'});});
+    sh.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+  }
   var tv=document.getElementById('trailer-video');
   if(tv&&window.matchMedia('(max-width:640px)').matches){
     tv.querySelector('source').src='assets/v2/trailer_web_portrait.mp4';
